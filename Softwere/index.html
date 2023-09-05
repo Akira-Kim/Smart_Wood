@@ -152,7 +152,28 @@
 
         <span class="border border-black">
 
-            <img src="C:\Users\bruno\OneDrive\Área de Trabalho\TCC\imagens\corte.png" >
+    <canvas id="myCanvas" width="400" height="400"></canvas>
+
+    <script>
+        // Obtém o elemento canvas e seu contexto 2D
+        var canvas = document.getElementById("myCanvas");
+        var ctx = canvas.getContext("2d");
+
+        // Desenha o retângulo grande
+        ctx.fillStyle = "lightblue";
+        ctx.fillRect(15, 65, 375, 275);
+
+        
+        ctx.fillStyle = "lightgreen";
+        ctx.fillRect(50, 100, 150, 200);
+
+       
+        ctx.fillStyle = "lightpink";
+        ctx.fillRect(200, 100, 150, 100);
+
+        ctx.fillStyle = "black";
+        ctx.fillRect(200, 200, 150, 100);
+    </script>
 
         </span>
 
