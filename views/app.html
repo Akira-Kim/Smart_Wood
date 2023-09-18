@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <!-- Metadados -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título -->
+    <title>Smart Wood</title>
+
+    <!-- CSS -->
+    <link href="../public/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+
+    <!-- Barra de navegação e título -->
+    <nav id="nav" class="navbar navbar-expand-lg navbar-light border-bottom shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Smart Wood</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="menu" class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Área principal da aplicação -->
+    <main id="main" class="container-fluid bg-secondary-subtle overflow-y-auto">
+        <div class="row">
+
+            <!-- Dados de entrada para o problema de corte -->
+            <div class="col-12 col-lg-3 my-0">
+
+                <!-- Placa de madeira para o corte -->
+                <div id="card-placa-corte" class="card mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title border-bottom">Placa de Madeira para Corte</h5>
+                        <div class="row">
+                            <div class="col-12 col-lg-6 mb-2 mb-lg-0">
+                                <label for="placaComprimento" class="form-label small">Comprimento:</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" class="form-control form-control-sm" id="placaComprimento" name="placaComprimento">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="placaLargura" class="form-label small">Largura:</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" class="form-control form-control-sm" id="placaLargura" name="placaLargura">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cadastro de moldes -->
+                <div id="card-cadastro-moldes" class="card mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title border-bottom">Cadastrar Molde</h5>
+                        <div class="row mb-3">
+                            <div class="col-12 col-lg-4 mb-2 mb-lg-0">
+                                <label for="moldeComprimento" class="form-label small">Comprimento:</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" class="form-control form-control-sm" id="moldeComprimento" name="moldeComprimento">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4 mb-2 mb-lg-0">
+                                <label for="moldeLargura" class="form-label small">Largura:</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" class="form-control form-control-sm" id="moldeLargura" name="moldeLargura">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4 mb-2 mb-lg-0">
+                                <label for="moldeQuantidade" class="form-label small">Quantidade:</label>
+                                <input type="number" class="form-control form-control-sm" id="moldeQuantidade" name="moldeQuantidade">
+                            </div>
+                        </div>
+                        <div class="row gap-0 row-gap-2">
+                            <div class="col-12">
+                                <button type="button" class="btn btn-sm btn-primary w-100">
+                                    <i class="bi bi-plus-circle"></i> Adicionar Molde
+                                </button>
+                            </div>
+                            <div class="col-12">
+                                <button type="button" class="btn btn-sm btn-secondary w-100">
+                                    <i class="bi bi-eraser-fill"></i> Limpar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de moldes cadastrados -->
+                <div id="card-lista-moldes" class="card mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title border-bottom">Moldes Cadastrados</h5>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="table-responsive overflow-y-auto">
+                                    <table class="table table-sm table-striped table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Comprimento</th>
+                                                <th scope="col">Largura</th>
+                                                <th scope="col">Quantidade</th>
+                                                <th scope="col"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>100</td>
+                                                <td>50</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Botão para iniciar a resolução do problema -->
+                <button id="button-resolver" type="button" class="btn btn-danger mt-3 mb-3 w-100">
+                    <i class="bi bi-play-circle-fill"></i> Gerar Corte
+                </button>
+
+            </div>
+
+            <!-- Painel para apresentação do padrão de corte -->
+            <div class="col-12 col-lg-9 my-0">
+                <div id="card-canva" class="card my-3">
+                    <div class="card-body">
+                        Informe os dados no painel ao lado e então, clique em "Gerar Corte" para visualizar o padrão de corte.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    
+    <!-- Rodapé -->
+    <footer id="footer" class="container-fluid bg-dark text-white-50">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <p class="text-center my-1 small">
+                        © 2023 - Smart Wood<br>
+                        Todos os direitos reservados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../public/js/bootstrap.min.js"></script>
+    <script src="../public/js/main.js"></script>
+
+    <script>
+        let problema = new ProblemaCorte();
+
+        const navEl = document.querySelector('#nav');
+        const mainEl = document.querySelector('#main');
+        const footerEl = document.querySelector('#footer');
+        
+        resize = () => {
+            const height = window.innerHeight - navEl.offsetHeight - footerEl.offsetHeight;
+            mainEl.style.minHeight = `${height}px`;
+            mainEl.style.maxHeight = `${height}px`;
+            mainEl.style.height = `${height}px`;
+        };
+
+        resizeCardListaMoldes = () => {
+
+            let height = window.innerHeight - navEl.offsetHeight - footerEl.offsetHeight;
+
+            let elementsStyle = [
+                window.getComputedStyle(document.querySelector('#card-placa-corte')),
+                window.getComputedStyle(document.querySelector('#card-cadastro-moldes')),
+                window.getComputedStyle(document.querySelector('#button-resolver')),
+            ];
+
+            for (const el of elementsStyle) {
+                height -= Number.parseInt(el.marginTop);
+                height -= Number.parseInt(el.marginBottom);
+                height -= Number.parseInt(el.paddingTop);
+                height -= Number.parseInt(el.paddingBottom);
+                height -= Number.parseInt(el.borderTopWidth);
+                height -= Number.parseInt(el.borderBottomWidth);
+                height -= Number.parseInt(el.height);
+            }
+
+            const cardListaMoldesEl = document.querySelector('#card-lista-moldes');
+            cardListaMoldesEl.style.height = `${height}px`;
+            cardListaMoldesEl.style.minHeight = `${height}px`;
+            cardListaMoldesEl.style.maxHeight = `${height}px`;
+        };
+
+        resizeTableMoldesCadastrados = () => {
+            const cardListaMoldesEl = document.querySelector('#card-lista-moldes');
+            const cardListaMoldesStyle = window.getComputedStyle(cardListaMoldesEl);
+            
+            let height = Number.parseInt(cardListaMoldesStyle.height);
+
+            let elementsStyle = [
+                window.getComputedStyle(cardListaMoldesEl.querySelector('.card-body')),
+                window.getComputedStyle(cardListaMoldesEl.querySelector('.card-title'))
+            ];
+
+            for (const el of elementsStyle) {
+                height -= Number.parseInt(el.marginTop);
+                height -= Number.parseInt(el.marginBottom);
+                height -= Number.parseInt(el.paddingTop);
+                height -= Number.parseInt(el.paddingBottom);
+                height -= Number.parseInt(el.borderTopWidth);
+                height -= Number.parseInt(el.borderBottomWidth);
+                height -= Number.parseInt(el.height);
+            }
+
+            height += Number.parseInt(elementsStyle[0].height);
+
+            const tableEl = cardListaMoldesEl.querySelector('.table-responsive');
+            tableEl.style.minHeight = `${height}px`;
+            tableEl.style.maxHeight = `${height}px`;
+            tableEl.style.height = `${height}px`;
+
+        }
+
+        resizeCardCanva = () => {
+            const cardCanvaEl = document.querySelector('#card-canva');
+            const cardCanvaStyle = window.getComputedStyle(cardCanvaEl);
+
+            let height = window.innerHeight - navEl.offsetHeight - footerEl.offsetHeight;
+            height -= Number.parseInt(cardCanvaStyle.marginTop);
+            height -= Number.parseInt(cardCanvaStyle.marginBottom);
+
+            cardCanvaEl.style.height = `${height}px`;
+            cardCanvaEl.style.minHeight = `${height}px`;
+            cardCanvaEl.style.maxHeight = `${height}px`;
+        };
+
+        window.addEventListener('load', () => {
+            window.addEventListener('resize', () => {
+                resize();
+                resizeCardListaMoldes();
+                resizeTableMoldesCadastrados();
+                resizeCardCanva();                
+            });
+            resize();
+            resizeCardListaMoldes();
+            resizeTableMoldesCadastrados();
+            resizeCardCanva();
+        });
+    </script>
+
+</body>
+
+</html>
