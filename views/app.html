@@ -28,7 +28,7 @@
             <div id="menu" class="collapse navbar-collapse">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Início</a>
+                        <a class="nav-link active" aria-current="page" href="#" onclick="Retorno()">Página Inicial</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Sobre</a>
@@ -449,6 +449,13 @@
             resizeCardCanva();
         });
     </script>
+
+    <script>
+    function Retorno() {
+        //apenas para disco local
+        window.location.href = "file:///C:/Users/analu/Downloads/smart-wood/views/index.html";
+    }
+</script>
 
 </body>
 
