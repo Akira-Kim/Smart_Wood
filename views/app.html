@@ -30,12 +30,17 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="#" onclick="Retorno()">Página Inicial</a>
                     </li>
+
+                    <script>
+        function Retorno() {
+            //apenas para disco local
+            window.location.href = "file:///C:/Users/bruno/OneDrive/%C3%81rea%20de%20Trabalho/Smart_Wood/Smart_Wood/views/index.html";
+        }
+    </script>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Sobre</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Contato</a>
-                    </li>
+
                 </ul>
             </div>
         </div>
@@ -60,6 +65,7 @@
                                     <span class="input-group-text">cm</span>
                                 </div>
                             </div>
+
                             <div class="col-12 col-lg-6">
                                 <label for="placaLargura" class="form-label small">Largura:</label>
                                 <div class="input-group input-group-sm">
@@ -71,6 +77,8 @@
                     </div>
                 </div>
 
+                
+
                 <!-- Cadastro de moldes -->
                 <div id="card-cadastro-moldes" class="card mt-3">
                     <div class="card-body">
@@ -79,7 +87,7 @@
                             <div class="col-12 col-lg-4 mb-2 mb-lg-0">
                                 <label for="moldeComprimento" class="form-label small">Comprimento:</label>
                                 <div class="input-group input-group-sm">
-                                    <input type="number" class="form-control form-control-sm" id="moldeComprimento" name="moldeComprimento">
+                                    <input type="number" class="form-control form-control-sm" id="" name="moldeComprimento">
                                     <span class="input-group-text">cm</span>
                                 </div>
                             </div>
@@ -317,7 +325,7 @@
                 </div>
 
                 <!-- Botão para iniciar a resolução do problema -->
-                <button id="button-resolver" type="button" class="btn btn-danger mt-3 mb-3 w-100">
+                <button id="gerarcorte" onclick="desenharRetangulo()" type="button" class="btn btn-danger mt-3 mb-3 w-100">
                     <i class="bi bi-play-circle-fill"></i> Gerar Corte
                 </button>
 
@@ -328,6 +336,31 @@
                 <div id="card-canva" class="card my-3">
                     <div class="card-body">
                         Informe os dados no painel ao lado e então, clique em "Gerar Corte" para visualizar o padrão de corte.
+
+                        <canvas id="meuCanvas" width="800" height="800"></canvas>
+
+                        <script>
+                            function desenharRetangulo() {
+  // Obtenha o elemento <canvas> pelo ID
+  var canvas = document.getElementById("meuCanvas");
+  
+  // Obtenha o contexto de desenho 2D do canvas
+  var ctx = canvas.getContext("2d");
+
+  // Defina as propriedades do retângulo (posição x, posição y, largura e altura)
+  var x = 50;
+  var y = 50;
+  var largura = document.getElementById("placaLargura").value;
+
+  var altura = document.getElementById("placaComprimento").value;
+
+
+  // Desenhe o retângulo
+  ctx.fillStyle = "blue"; // Cor de preenchimento
+  ctx.fillRect(x, y, largura, altura); // Método para desenhar um retângulo
+}
+
+                        </script>
                     </div>
                 </div>
             </div>
@@ -450,13 +483,7 @@
         });
     </script>
 
-    <script>
-    function Retorno() {
-        //apenas para disco local
-        window.location.href = "file:///C:/Users/analu/Downloads/smart-wood/views/index.html";
-    }
-</script>
-
+   
 </body>
 
 </html>
