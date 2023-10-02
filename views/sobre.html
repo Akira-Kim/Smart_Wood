@@ -1,4 +1,84 @@
-<button type="button" onclick="apagarItem(this)"  class="btn btn-sm btn-danger">
-    <i class="bi bi-trash"></i>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós</title>
+    <style>
+        /* Estilos CSS */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
 
- 
+        header {
+            background: linear-gradient(to bottom, #333, #555);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #fff;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #555;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sobre Nós</h1>
+        <ul>
+            <li class="nav-item">
+                <button type="button" class="btn" onclick="Projeto()">Começar Projeto</button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="btn" onclick="Retorno()">Página Inicial</button>
+            </li>
+        </ul>
+    </header>
+    <div class="container">
+        <h2>Smart Wood</h2>
+        <p>Somos uma equipe apaixonada por tecnologia e inovação. Nossa missão é criar soluções incríveis para os nossos clientes.</p>
+        <h3>Membros da Equipe</h3>
+        <ul>
+            <li><strong>Akira Rabelo</strong> - Desenvolvedor Back-end</li>
+            <li><strong>Ana Luísa Faria</strong> - Desenvolvedor Front-end</li>
+            <li><strong>André Maravilia</strong> - Orientador</li>
+            <li><strong>Marcelo Caramuru</strong> - Co-Orientador</li>
+        </ul>
+    </div>
+
+    <script>
+        function Projeto() {
+            // Redireciona para a página do projeto
+            window.location.href = "file:///C:/Users/bruno/OneDrive/%C3%81rea%20de%20Trabalho/Smart_Wood/Smart_Wood/views/app.html";
+        }
+        
+        function Retorno() {
+            // Redireciona de volta para a página inicial
+            window.location.href = "file:///C:/Users/bruno/OneDrive/%C3%81rea%20de%20Trabalho/Smart_Wood/Smart_Wood/views/index.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,83 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
+    <!-- Metadados -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banco de Dados</title>
+    <!-- Título -->
+    <title>Smart Wood</title>
+    <!-- CSS Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.5.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Ícones Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <style>
-        table {
-            border-collapse: collapse;
-            width: 100%;
+        /* Estilos Globais */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
         }
 
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: center;
+        /* Barra de Navegação */
+        #nav {
+            background-color: #333;
+            color: #fff;
+            border-bottom: 1px solid #555;
         }
 
-        th {
-            background-color: #f2f2f2;
+        #nav a.navbar-brand,
+        #nav .navbar-toggler-icon,
+        #nav .nav-link {
+            color: #fff;
         }
 
-        button {
-            background-color: red;
-            color: white;
+        /* Conteúdo Principal */
+        #main {
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        /* Cards */
+        .card {
+            margin-bottom: 20px;
             border: none;
-            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            border-bottom: 1px solid #ccc;
+        }
+
+        /* Botões */
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background-color: #bb2d3b;
+            border-color: #bb2d3b;
+        }
+
+        /* Rodapé */
+        #footer {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 0;
         }
     </style>
 </head>
+
 <body>
-    <h1>Banco de Dados</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Altura</th>
-                <th>Largura</th>
-                <th>Quantidade</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody id="table-body">
-        </tbody>
-    </table>
-    <br>
-    <div>
-        <label for="altura">Altura:</label>
-        <input type="number" id="altura" required>
-        <label for="largura">Largura:</label>
-        <input type="number" id="largura" required>
-        <label for="quantidade">Quantidade:</label>
-        <input type="number" id="quantidade" required>
-        <button onclick="adicionarItem()">Adicionar</button>
-    </div>
+    <!-- Barra de navegação -->
+    <nav id="nav" class="navbar navbar-expand-lg navbar-light border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">Smart Wood</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="menu" class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#" onclick="Retorno()">Página Inicial</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#" onclick="sobre()">Sobre</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Área principal da aplicação -->
+    <main id="main" class="container bg-light py-4">
+        <div class="row">
+            <!-- Dados de entrada para o problema de corte -->
+            <div class="col-12 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Placa de Madeira para Corte</h5>
+                        <div class="mb-3">
+                            <label for="placaComprimento" class="form-label">Comprimento:</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="placaComprimento" name="placaComprimento">
+                                <span class="input-group-text">cm</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="placaLargura" class="form-label">Largura:</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="placaLargura" name="placaLargura">
+                                <span class="input-group-text">cm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Moldes Cadastrados</h5>
+                        <!-- Tabela de moldes aqui -->
+                    </div>
+                </div>
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Cadastrar Molde</h5>
+                        <!-- Formulário de cadastro de moldes aqui -->
+                    </div>
+                </div>
+                <button id="gerarcorte" onclick="desenharRetangulo()" type="button"
+                    class="btn btn-danger mt-3 w-100">
+                    <i class="bi bi-play-circle-fill"></i> Gerar Corte
+                </button>
+            </div>
+            <!-- Painel para apresentação do padrão de corte -->
+            <div class="col-12 col-lg-9">
+                <div class="card">
+                    <div class="card-body">
+                        Informe os dados no painel ao lado e então, clique em "Gerar Corte" para visualizar o padrão
+                        de corte.
+                        <canvas id="meuCanvas" width="10000" height="10000"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer id="footer" class="container-fluid text-center">
+        <p class="text-white my-1">
+            © 2023 - Smart Wood<br>
+            Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- JavaScript Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.5.0/dist/js/bootstrap.min.js"></script>
+    <!-- Seu JavaScript personalizado -->
+    <script src="../public/js/main.js"></script>
 
     <script>
-        function adicionarItem() {
-            const altura = document.getElementById("altura").value;
-            const largura = document.getElementById("largura").value;
-            const quantidade = document.getElementById("quantidade").value;
-
-            if (altura && largura && quantidade) {
-                const tableBody = document.getElementById("table-body");
-                const newRow = tableBody.insertRow();
-                const cell1 = newRow.insertCell(0);
-                const cell2 = newRow.insertCell(1);
-                const cell3 = newRow.insertCell(2);
-                const cell4 = newRow.insertCell(3);
-
-                cell1.innerHTML = altura;
-                cell2.innerHTML = largura;
-                cell3.innerHTML = quantidade;
-                cell4.innerHTML = `<button onclick="apagarItem(this)">Apagar</button>`;
-            }
+        // Função para redirecionar para a página inicial
+        function Retorno() {
+            // Substitua esta URL pelo caminho correto para a página inicial
+            window.location.href = "file:///C:/Users/bruno/OneDrive/%C3%81rea%20de%20Trabalho/Smart_Wood/Smart_Wood/views/index.html";
         }
 
-        function apagarItem(button) {
-            const row = button.parentNode.parentNode;
-            row.parentNode.removeChild(row);
+        // Função para redirecionar para a página "Sobre"
+        function sobre() {
+            // Substitua esta URL pelo caminho correto para a página "Sobre"
+            window.location.href = "file:///C:/Users/bruno/OneDrive/%C3%81rea%20de%20Trabalho/Smart_Wood/Smart_Wood/views/sobre.html";
+        }
+
+        // Função para desenhar um retângulo no canvas
+        function desenharRetangulo() {
+            // Obtenha o elemento <canvas> pelo ID
+            var canvas = document.getElementById("meuCanvas");
+
+            // Obtenha o contexto de desenho 2D do canvas
+            var ctx = canvas.getContext("2d");
+
+            // Defina as propriedades do retângulo (posição x, posição y, largura e altura)
+            var x = 50;
+            var y = 50;
+            var largura = document.getElementById("placaLargura").value;
+            var altura = document.getElementById("placaComprimento").value;
+
+            // Desenhe o retângulo
+            ctx.fillStyle = "blue"; // Cor de preenchimento
+            ctx.fillRect(x, y, largura, altura); // Método para desenhar um retângulo
         }
     </script>
 </body>
+
 </html>

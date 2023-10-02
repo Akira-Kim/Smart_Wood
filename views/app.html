@@ -31,15 +31,21 @@
                         <a class="nav-link active" aria-current="page" href="#" onclick="Retorno()">Página Inicial</a>
                     </li>
 
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#" onclick="sobre()">Sobre</a>
+                    </li>
+
                     <script>
         function Retorno() {
             //apenas para disco local
             window.location.href = "file:///C:/Users/bruno/OneDrive/%C3%81rea%20de%20Trabalho/Smart_Wood/Smart_Wood/views/index.html";
         }
+        function sobre() {
+            //apenas para disco local
+            window.location.href = "file:///C:/Users/bruno/OneDrive/%C3%81rea%20de%20Trabalho/Smart_Wood/Smart_Wood/views/sobre.html";
+        }
     </script>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Sobre</a>
-                    </li>
+                    
 
                 </ul>
             </div>
@@ -219,7 +225,7 @@
                     <div class="card-body">
                         Informe os dados no painel ao lado e então, clique em "Gerar Corte" para visualizar o padrão de corte.
 
-                        <canvas id="meuCanvas" width="800" height="800"></canvas>
+                        <canvas id="meuCanvas" width="10000" height="10000"></canvas>
 
                         <script>
                             function desenharRetangulo() {
