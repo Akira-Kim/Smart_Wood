@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Metadados -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título -->
+    <title>Smart Wood</title>
+
+    <!-- CSS -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+    .container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        margin: 0;
+        padding: 0;
+    }
+
+    </style>
+
+</head>
+
+<body>
+    <!-- Barra de navegação e título -->
+    <nav id="nav" class="navbar navbar-expand-lg navbar-light border-bottom shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Smart Wood</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="menu" class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/app" >Começar Projeto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/" >Página inicial</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- Área principal da aplicação -->
+    <main id="main" class="container-fluid overflow-y-auto">
+     
+        <div class="container">
+            <h1>Bem-vindo à SmartWood: A Solução para Organização de Cortes</h1>
+            <p>     Seja calorosamente recebido na SmartWood, sua ferramenta de referência para a organização eficiente de cortes de madeira. Com um design intuitivo e uma gama de recursos essenciais, estamos empenhados em simplificar sua rotina e aprimorar a produtividade de suas tarefas.</p>
+
+<p> A SmartWood oferece uma experiência única, focando na inserção de moldes e na geração de imagens representativas dos cortes prontos para uso. Seja você um profissional experiente ou alguém que está dando os primeiros passos na área, nossa aplicação foi meticulosamente desenvolvida para atender a todas as suas necessidades.</p>
+
+<p> Agora, embarque nesta jornada conosco e descubra como a SmartWood pode revolucionar sua abordagem para organizar e planejar cortes de madeira. Estamos aqui para fornecer as ferramentas e o suporte que você precisa para alcançar resultados excepcionais. Clique em "Continuar" para iniciar a sua exploração!</p>
+        </n> <h2>Quem somos?</h2>
+           <p>  Somos uma equipe dedicada à satisfação do cliente. Nossa missão é impulsionar a otimização de cortes por meio de nossos serviços. Fundada em 2023, nossa jornada tem sido marcada por um contínuo processo de aprendizado e colaboração.</p>
+           <p>  Nossos valores fundamentais estão centrados em gerar economia de marteriais, tempo e recursos para nossos clientes, o que direciona cada ação que realizamos. Acreditamos que o sucesso é forjado com base no trabalho árduo, no compromisso com a excelência e na incessante busca pela inovação.</p>
+           <p>  Por meio de um algoritmo eficiente que organiza moldes de maneira rápida e precisa, estamos empenhados em auxiliar nossos clientes a simplificar a organização de suas peças de corte. Nossa dedicada equipe é o pilar do nosso sucesso contínuo, e nossa visão é permanecer na vanguarda da indústria de cortes, trazendo uma constante evolução para nosso software ao longo dos anos.</p>
+           <p>  Estamos ansiosos para colaborar com você e compartilhar nossa paixão pelo universo dos cortes e da informática! Juntos, podemos conquistar resultados verdadeiramente excepcionais.</p>
+            <h3>Contatos</h3>
+            <ul>
+                <li><strong>Akira Rabelo</strong> - bruno.ram2004@gmail.com</li>
+                <li><strong>Ana Luísa Faria</strong> - analufariagome@gmail.com</li>
+
+            </ul>
+        </div>
+
+    </main>
+    
+    
+    <!-- Rodapé -->
+    <footer id="footer" class="container-fluid bg-dark text-white-50">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <p class="text-center my-1 small">
+                        © 2023 - Smart Wood<br>
+                        Todos os direitos reservados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+        const navEl = document.querySelector('#nav');
+        const mainEl = document.querySelector('#main');
+        const footerEl = document.querySelector('#footer');
+        
+        resize = () => {
+            const height = window.innerHeight - navEl.offsetHeight - footerEl.offsetHeight;
+            mainEl.style.minHeight = `${height}px`;
+            mainEl.style.maxHeight = `${height}px`;
+            mainEl.style.height = `${height}px`;
+        };
+
+        window.addEventListener('load', () => {
+            window.addEventListener('resize', resize);
+            resize();
+        });
+    </script>
+    
+
+</body>
+
+
+</html>
+
