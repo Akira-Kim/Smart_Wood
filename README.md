@@ -28,6 +28,10 @@
 
 O **Smart Wood Studio** é uma plataforma web para importar, visualizar, organizar, ajustar e preparar modelos 2D e 3D.
 
+O projeto tem origem no **Smart Wood**, um trabalho colaborativo desenvolvido em 2023 por Akira e Ana Luísa como projeto de conclusão do curso técnico em Informática no **UFCIMG**. A versão original tinha como foco o planejamento de corte de chapas de madeira a partir de moldes retangulares. A experiência e os aprendizados desse projeto deram origem à proposta de evolução apresentada aqui.
+
+O **Smart Wood Studio** amplia essa ideia para além da marcenaria: em vez de se limitar ao corte de chapas, busca atender também makers, impressão 3D e confecção, conectando arquivos e modelos produzidos em diferentes ferramentas. Trata-se de uma nova etapa do projeto, com escopo, arquitetura e desenvolvimento próprios, preservando o reconhecimento da origem colaborativa do Smart Wood original.
+
 Em vez de tentar substituir ferramentas CAD ou de modelagem já consolidadas, o projeto busca conectar diferentes formatos e fluxos de trabalho em um único ambiente. A proposta é permitir que o usuário traga modelos criados em outros programas, faça ajustes cotidianos, organize peças e conjuntos, identifique conflitos e prepare geometrias para processos de fabricação.
 
 O projeto é pensado inicialmente para **makers, impressão 3D, confecção e pequenas marcenarias**.
@@ -211,7 +215,7 @@ A documentação técnica detalha escopo, modelo interno, formatos, importação
 
 ## Relação com o Smart Wood original
 
-O **Smart Wood Studio** é um novo projeto, com escopo e arquitetura próprios, inspirado na experiência do Smart Wood original — um projeto colaborativo desenvolvido em 2023 durante a formação técnica. A nova iniciativa amplia a ideia para diferentes públicos e formatos, mas não substitui nem altera o histórico, o código ou a autoria do projeto original.
+O Smart Wood Studio é uma evolução conceitual independente. Ele preserva o reconhecimento do trabalho colaborativo de 2023, mas possui escopo, arquitetura e implementação próprios. O projeto original continua sendo uma iniciativa distinta: seu histórico, código e autoria não são substituídos nem alterados por esta nova versão.
 
 ## Status do projeto
 
